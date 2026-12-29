@@ -1,17 +1,17 @@
-name: Deploy CFMailOS (Plezniq)
+name: Deploy CFMailOS (Tanvir4web)
 on:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: cfmailos-production
+  group: tanvir4web-cfmailos-production
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.repository == 'plezniq/CFMailOS' && github.ref == 'refs/heads/main'
+    if: github.repository == 'tanvir4web/CFMailOS' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: cfmailos-production
+    environment: tanvir4web-cfmailos-production
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +26,7 @@ jobs:
         env:
           CFMAILOS_D1_ID: ${{ vars.CFMAILOS_D1_ID }}
           CFMAILOS_ALLOWED_TO: ${{ vars.CFMAILOS_ALLOWED_TO }}
-        run: node scripts/configure-plezniq.mjs
+        run: node scripts/configure-tanvir4web.mjs
       - name: Build application
         run: pnpm run build
       - name: Apply migrations and deploy

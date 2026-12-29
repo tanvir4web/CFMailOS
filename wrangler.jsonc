@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cfmailos-app",
+  "name": "tanvir4web-cfmailos",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -13,29 +13,29 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "mailops.plezniq.com", "custom_domain": true },
-    { "pattern": "api.mailops.plezniq.com", "custom_domain": true }
+    { "pattern": "mailops.tanvir4web.com", "custom_domain": true },
+    { "pattern": "api.mailops.tanvir4web.com", "custom_domain": true }
   ],
   "vars": {
-    "APP_URL": "https://mailops.plezniq.com",
-    "API_URL": "https://api.mailops.plezniq.com",
+    "APP_URL": "https://mailops.tanvir4web.com",
+    "API_URL": "https://api.mailops.tanvir4web.com",
     "WEBHOOK_ALLOWED_HOSTS": "",
-    "WORKER_NAME": "cfmailos-app",
-    "EVENTS_QUEUE_NAME": "cfmailos-app-events"
+    "WORKER_NAME": "tanvir4web-cfmailos",
+    "EVENTS_QUEUE_NAME": "tanvir4web-cfmailos-events"
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "cfmailos-app", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "tanvir4web-cfmailos", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
   ],
-  "r2_buckets": [{ "binding": "STORAGE", "bucket_name": "cfmailos-app-storage" }],
+  "r2_buckets": [{ "binding": "STORAGE", "bucket_name": "tanvir4web-cfmailos-storage" }],
   "queues": {
     "producers": [
-      { "binding": "OUTBOUND_QUEUE", "queue": "cfmailos-app-outbound" },
-      { "binding": "WEBHOOK_QUEUE", "queue": "cfmailos-app-webhooks" }
+      { "binding": "OUTBOUND_QUEUE", "queue": "tanvir4web-cfmailos-outbound" },
+      { "binding": "WEBHOOK_QUEUE", "queue": "tanvir4web-cfmailos-webhooks" }
     ],
     "consumers": [
-      { "queue": "cfmailos-app-outbound", "max_batch_size": 10, "max_batch_timeout": 1, "max_retries": 8, "dead_letter_queue": "cfmailos-app-dlq" },
-      { "queue": "cfmailos-app-events", "max_batch_size": 50, "max_batch_timeout": 5, "max_retries": 10, "dead_letter_queue": "cfmailos-app-dlq" },
-      { "queue": "cfmailos-app-webhooks", "max_batch_size": 10, "max_batch_timeout": 2, "max_retries": 10, "dead_letter_queue": "cfmailos-app-dlq" }
+      { "queue": "tanvir4web-cfmailos-outbound", "max_batch_size": 10, "max_batch_timeout": 1, "max_retries": 8, "dead_letter_queue": "tanvir4web-cfmailos-dlq" },
+      { "queue": "tanvir4web-cfmailos-events", "max_batch_size": 50, "max_batch_timeout": 5, "max_retries": 10, "dead_letter_queue": "tanvir4web-cfmailos-dlq" },
+      { "queue": "tanvir4web-cfmailos-webhooks", "max_batch_size": 10, "max_batch_timeout": 2, "max_retries": 10, "dead_letter_queue": "tanvir4web-cfmailos-dlq" }
     ]
   },
   "send_email": [{ "name": "EMAIL", "destination_address": "deployment-only@example.invalid" }],
